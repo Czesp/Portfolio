@@ -1,10 +1,26 @@
 import { useId } from "react";
 
-const titles = [
-  "Robotic perception study with a tracked vehicle, pose axes, and a detection frame",
-  "Synthetic vision scene with three wireframe boxes and object detection bounds",
-  "Inverted pendulum control study with a reference trajectory and angular measurement",
-];
+const visualMeta: Record<string, { title: string; fig: string; caption: string }> = {
+  "robotics-perception": {
+    title: "Robotic perception study with a tracked vehicle, pose axes, and a detection frame",
+    fig: "FIG. 03",
+    caption: "PERCEPTION → PRECISION",
+  },
+  "synthetic-data-object-detection": {
+    title: "Synthetic vision scene with three wireframe boxes and object detection bounds",
+    fig: "FIG. 02",
+    caption: "SIMULATION → REALITY",
+  },
+  "nonlinear-model-predictive-control": {
+    title: "Inverted pendulum control study with a reference trajectory and angular measurement",
+    fig: "FIG. 01",
+    caption: "DYNAMICS → CONTROL",
+  },
+};
+
+export function getProjectCaption(slug: string): string {
+  return visualMeta[slug]?.caption ?? "ENGINEERING PROJECT";
+}
 
 function PerceptionIllustration() {
   return (
@@ -126,13 +142,26 @@ function ControlIllustration() {
   );
 }
 
-export default function ProjectVisual({ index }: { index: number }) {
+export default function ProjectVisual({ slug }: { slug: string }) {
   const id = useId();
-  const visualIndex = ((index % 3) + 3) % 3;
+  const meta = visualMeta[slug] ?? {
+    title: "Engineering project schematic",
+    fig: "FIG.",
+    caption: "ENGINEERING PROJECT",
+  };
+
+  const illustration =
+    slug === "robotics-perception" ? (
+      <PerceptionIllustration />
+    ) : slug === "synthetic-data-object-detection" ? (
+      <SyntheticIllustration />
+    ) : (
+      <ControlIllustration />
+    );
 
   return (
     <svg viewBox="0 0 600 400" fill="none" role="img" aria-labelledby={`${id}-title`} style={{ display: "block", width: "100%", height: "100%" }}>
-      <title id={`${id}-title`}>{titles[visualIndex]}</title>
+      <title id={`${id}-title`}>{meta.title}</title>
       <defs>
         <pattern id={`${id}-grid`} width="24" height="24" patternUnits="userSpaceOnUse">
           <circle cx="12" cy="12" r=".8" fill="#72927d" opacity=".19" />
@@ -149,10 +178,10 @@ export default function ProjectVisual({ index }: { index: number }) {
           <path d="M24 44V24h20m512 0h20v20M24 356v20h20m512 0h20v-20" />
         </g>
         <g fill="#718776" fontSize="8" letterSpacing="1.7">
-          <text x="40" y="44">FIG. 0{visualIndex + 1}</text>
-          <text x="560" y="44" textAnchor="end">ENGINEERING STUDY</text>
+          <text x="40" y="44">{meta.fig}</text>
+          <text x="560" y="44" textAnchor="end">SYSTEM SCHEMATIC</text>
         </g>
-        {visualIndex === 0 ? <PerceptionIllustration /> : visualIndex === 1 ? <SyntheticIllustration /> : <ControlIllustration />}
+        {illustration}
       </g>
     </svg>
   );
