@@ -69,14 +69,14 @@ export default function EngineeringOverlay({ chapter, progress, reducedMotion }:
           <path d="M229 578H449M591 578H810" />
           <path className={styles.endTicks} d="M224 583L234 573M805 583L815 573" />
           <path className={styles.rulerTicks} d="M265 578V584M301 578V582M337 578V584M373 578V582M409 578V584M629 578V584M665 578V582M701 578V584M737 578V582M773 578V584" />
-          <text x="520" y="581" textAnchor="middle">ASSEMBLY / PB-01</text>
+          <text x="520" y="581" textAnchor="middle">VEHICLE PLATFORM / PB-01</text>
         </g>
 
         <g className={styles.leader}>
           <circle cx="739" cy="451" r="3.5" />
           <path d="M743 449L797 418H872" />
           <path className={styles.accent} d="M797 418H814" />
-          <text x="798" y="406">MECHANICAL DESIGN</text>
+          <text x="798" y="406">VEHICLE SYSTEMS</text>
           <path className={styles.endTicks} d="M872 414V422" />
         </g>
 
@@ -99,9 +99,9 @@ export default function EngineeringOverlay({ chapter, progress, reducedMotion }:
           </g>
           <g className={styles.detailInk}>
             <path d="M244 288V236H345M240 284L244 288L248 284" />
-            <text x="249" y="222">FORM / STRUCTURE</text>
+            <text x="249" y="222">CAD / PACKAGING</text>
             <path className={styles.shortRule} d="M241 594H410" />
-            <text x="242" y="613">PROJECTION STUDY</text>
+            <text x="242" y="613">ORTHOGRAPHIC PROJECTION</text>
           </g>
         </g>
 
@@ -126,9 +126,9 @@ export default function EngineeringOverlay({ chapter, progress, reducedMotion }:
           </g>
           <g className={styles.detailInk}>
             <path d="M178 241V223H280" />
-            <text x="179" y="209">PARTS / RELATIONSHIPS</text>
+            <text x="179" y="209">HARDWARE INTEGRATION</text>
             <path className={styles.shortRule} d="M226 606H390" />
-            <text x="227" y="625">EXPLODED ALIGNMENT</text>
+            <text x="227" y="625">SUBSYSTEM ALIGNMENT</text>
           </g>
         </g>
 
@@ -148,9 +148,9 @@ export default function EngineeringOverlay({ chapter, progress, reducedMotion }:
           <Bearing x={235} y={486} radius={64} angle={-turn} />
           <g className={styles.detailInk}>
             <path d="M189 258V228H320" />
-            <text x="190" y="214">ROTATION / EXPLORATION</text>
+            <text x="190" y="214">PERCEPTION / CONTROL</text>
             <path d="M225 562V586H331" />
-            <text x="239" y="601">BEARING STUDY</text>
+            <text x="239" y="601">KINEMATIC ANALYSIS</text>
           </g>
         </g>
 
@@ -168,9 +168,9 @@ export default function EngineeringOverlay({ chapter, progress, reducedMotion }:
           </g>
           <g className={styles.detailInk}>
             <path d="M178 388H249L271 373" />
-            <text x="169" y="412">TOOL / PATH</text>
+            <text x="169" y="412">DFM / CNC / ADDITIVE</text>
             <path className={styles.shortRule} d="M230 613H427" />
-            <text x="231" y="632">DESIGN INTO PROCESS</text>
+            <text x="231" y="632">PROCESS &amp; QUALITY</text>
           </g>
           <g className={styles.hatching}>
             {Array.from({ length: 7 }, (_, index) => <path key={index} d={`M${664 + index * 13} 528L${689 + index * 13} 503`} />)}
@@ -191,9 +191,9 @@ export default function EngineeringOverlay({ chapter, progress, reducedMotion }:
           </g>
           <Bearing x={217} y={305} radius={38} angle={turn * 0.5} />
           <g className={styles.detailInk}>
-            <text x="500" y="594" textAnchor="middle">{phase >= 0.94 || reducedMotion ? "ASSEMBLY / COMPLETE" : "REASSEMBLY / PB-01"}</text>
+            <text x="500" y="594" textAnchor="middle">{phase >= 0.94 || reducedMotion ? "ASSEMBLY / COMPLETE" : "SYSTEMS / PB-01"}</text>
             <path className={styles.shortRule} d="M278 220H415" />
-            <text x="278" y="206">BACK TO THE BEGINNING</text>
+            <text x="278" y="206">SYSTEMS INTEGRATION</text>
           </g>
         </g>
       </svg>
@@ -233,7 +233,7 @@ export default function EngineeringOverlay({ chapter, progress, reducedMotion }:
           </g>
           <path className={styles.gearDatum} d="M162 115V140H201M197 136L201 140L197 144" />
         </svg>
-        <span className={styles.gearCaption}>FORM FOLLOWS FUNCTION</span>
+        <span className={styles.gearCaption}>CAD TO HARDWARE</span>
       </div>
 
     </div>

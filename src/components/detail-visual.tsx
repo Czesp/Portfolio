@@ -1,11 +1,11 @@
 import { useId } from "react";
 import ProjectVisual from "./project-visual";
 
-const projectIndices: Record<string, number> = {
-  "robotics-perception": 0,
-  "synthetic-data-object-detection": 1,
-  "nonlinear-model-predictive-control": 2,
-};
+const projectSlugs = new Set([
+  "robotics-perception",
+  "synthetic-data-object-detection",
+  "nonlinear-model-predictive-control",
+]);
 
 const visualTitles: Record<string, string> = {
   "ecocar-vehicle-integration": "Conceptual exploded vehicle platform with battery, frame, and hardware integration points",
@@ -38,7 +38,7 @@ function VehicleAssembly() {
     <g fill="none" stroke={lime} strokeWidth="1.2"><path d="m211 160 87-49 109 59-86 50Z" /><path d="m233 148 109 60m-87-72 109 60m-87-72 109 60" opacity=".5" /><path d="m182 174 18-11 22 12-18 11Zm189 24 19-11 22 12-18 11Z" /></g>
     <g stroke={muted} strokeWidth="1.2" fill="#19281e"><path d="m183 104 112-63 140 77-113 65ZM183 104v13l139 77 113-64v-12M322 183v11" /><path d="m211 102 84-47 112 63-84 47Z" fill="#111914" /><path d="M263 73 375 136m-80-81 2 125" fill="none" /></g>
     <g stroke={lime} fill="none"><path d="m437 118 41-24h48M398 207l51 28h77M239 309l-41 24h-81" /><circle cx="437" cy="118" r="3" fill={lime} /><circle cx="398" cy="207" r="3" fill={lime} /></g>
-    <g fontSize="9" fill={muted}><text x="480" y="84">FRAME</text><text x="465" y="226" fill={lime}>BATTERY</text><text x="118" y="350">CHASSIS</text></g>
+    <g fontSize="9" fill={muted}><text x="480" y="84">FRAME</text><text x="465" y="226" fill={lime}>HV JUNCTION</text><text x="118" y="350">CHASSIS</text></g>
   </>;
 }
 
@@ -129,7 +129,7 @@ function Terramechanics() {
 
 export default function DetailVisual({ slug }: { slug: string }) {
   const id = useId();
-  if (slug in projectIndices) return <ProjectVisual index={projectIndices[slug]} />;
+  if (projectSlugs.has(slug)) return <ProjectVisual slug={slug} />;
 
   const illustrations: Record<string, React.ReactNode> = {
     "ecocar-vehicle-integration": <VehicleAssembly />,

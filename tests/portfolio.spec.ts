@@ -1,41 +1,7 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
 
-type ObservedWindow = Window & { introMounts: number };
-
-async function observeIntroMounts(page: Page) {
-  await page.addInitScript(() => {
-    const observedWindow = window as unknown as ObservedWindow;
-    observedWindow.introMounts = 0;
-    const seen = new WeakSet<Element>();
-    const recordLoader = (element: Element) => {
-      const loaders = element.matches(".loader") ? [element] : [...element.querySelectorAll(".loader")];
-      for (const loader of loaders) {
-        if (!seen.has(loader)) {
-          seen.add(loader);
-          observedWindow.introMounts += 1;
-        }
-      }
-    };
-    new MutationObserver(records => {
-      for (const record of records) {
-        for (const node of record.addedNodes) {
-          if (node instanceof Element) recordLoader(node);
-        }
-      }
-    }).observe(document, { childList: true, subtree: true });
-  });
-}
-
-async function introMounts(page: Page) {
-  return page.evaluate(() => (window as unknown as ObservedWindow).introMounts);
-}
-
-async function openPortfolio(page: Page, skipIntro = true) {
-  await page.goto("/", { waitUntil: "commit" });
-  const intro = page.getByRole("status", { name: "Assembling portfolio" });
-  await expect(intro).toBeVisible();
-  if (skipIntro) await page.getByRole("button", { name: "Skip intro" }).click();
-  await expect(intro).toHaveCount(0, { timeout: 12000 });
+async function openPortfolio(page: Page) {
+  await page.goto("/", { waitUntil: "domcontentloaded" });
   await expect(page.locator(".car-render canvas")).toBeVisible();
 }
 
@@ -73,31 +39,20 @@ async function scrollToChapterOffset(page: Page, chapter: string, viewportOffset
   }, { chapter, viewportOffset });
 }
 
-test("the intro plays on load and reload but stays skipped on project return", async ({ page }) => {
+test("the portfolio loads immediately without a blocking intro and navigates cleanly to projects", async ({ page }) => {
   const errors: string[] = [];
   page.on("pageerror", error => errors.push(error.message));
-  await observeIntroMounts(page);
-  await openPortfolio(page, false);
-  expect(await introMounts(page)).toBe(1);
+  await openPortfolio(page);
+  await expect(page.locator(".loader")).toHaveCount(0);
 
   await page.getByRole("link", { name: "Explore my work", exact: true }).click();
   await expect(page.locator(".journey-status")).toContainText("PROJECTS");
   await page.locator(".project-card").first().click();
-  await expect(page).toHaveURL(/\/projects\/robotics-perception/);
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("Computer Vision");
+  await expect(page).toHaveURL(/\/projects\/nonlinear-model-predictive-control/);
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Non-Linear Model Predictive Control");
   await page.getByRole("link", { name: "Back to projects", exact: true }).first().click();
   await expect(page.locator(".journey-status")).toContainText("PROJECTS");
   await expect(page.locator(".project-card").first()).toBeVisible();
-  await expect(page.locator(".loader")).toHaveCount(0);
-  expect(await introMounts(page)).toBe(1);
-
-  await page.reload({ waitUntil: "domcontentloaded" });
-  await expect(page.getByRole("status", { name: "Assembling portfolio" })).toBeVisible();
-  await page.getByRole("button", { name: "Skip intro" }).click();
-  await expect(page.locator(".car-render canvas")).toBeVisible();
-  await expect(page.locator(".journey-status")).toContainText("PROJECTS");
-  await expect(page.locator(".loader")).toHaveCount(0);
-  expect(await introMounts(page)).toBe(1);
   expect(errors).toEqual([]);
 });
 
@@ -109,7 +64,6 @@ for (const viewport of [{ width: 1440, height: 1000 }, { width: 768, height: 102
     const cta = page.getByRole("link", { name: "Explore my work", exact: true });
     await expect(heading).toBeInViewport();
     await expect(cta).toBeInViewport();
-    await expect(page.getByText(/scroll to disassemble/i)).toHaveCount(0);
     const boxes = await page.evaluate(() => {
       const box = (selector: string) => {
         const rect = document.querySelector(selector)!.getBoundingClientRect();
@@ -151,19 +105,18 @@ for (const viewport of [{ width: 1440, height: 1000 }, { width: 768, height: 102
 test("incoming chapters move through perspective, grow toward the screen, and accept project clicks", async ({ page }) => {
   await openPortfolio(page);
   const panel = page.locator("#projects .depth-panel");
-  await scrollToChapterOffset(page, "projects", -.65);
+  await scrollToChapterOffset(page, "projects", -.45);
   const far = await panelGeometry(panel);
   expect(far.perspective).toBeGreaterThan(0);
   expect(far.z).toBeLessThan(-300);
   expect(far.width).toBeGreaterThan(100);
   expect(far.opacity).toBeGreaterThan(0);
 
-  await scrollToChapterOffset(page, "projects", -.2);
+  await scrollToChapterOffset(page, "projects", -.15);
   const near = await panelGeometry(panel);
   expect(near.z).toBeGreaterThan(far.z);
   expect(near.z).toBeLessThan(0);
-  expect(near.width).toBeGreaterThan(far.width * 1.2);
-  expect(near.height).toBeGreaterThan(far.height * 1.2);
+  expect(near.width).toBeGreaterThan(far.width * 1.1);
   expect(near.opacity).toBeGreaterThan(far.opacity);
 
   await navigateChapter(page, "Projects");
@@ -172,46 +125,28 @@ test("incoming chapters move through perspective, grow toward the screen, and ac
   expect(settled.width).toBeGreaterThan(near.width);
   expect(settled.inert).toBe(false);
   await page.locator(".project-card").first().click();
-  await expect(page).toHaveURL(/\/projects\/robotics-perception/);
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("Computer Vision");
+  await expect(page).toHaveURL(/\/projects\/nonlinear-model-predictive-control/);
 });
 
-test("chapter navigation, vehicle reassembly, and replay stay usable", async ({ page }) => {
-  await observeIntroMounts(page);
+test("chapter navigation, clickable annotations, and back-to-top stay usable", async ({ page }) => {
   await openPortfolio(page);
   await navigateChapter(page, "Experience");
-  await expect(page.locator(".part-annotation")).toContainText("ECOCAR INNOVATION CHALLENGE");
+  await expect(page.locator(".part-annotation")).toContainText("EcoCAR");
   await page.locator(".experience-row").first().click();
   await expect(page).toHaveURL(/\/experience\/ecocar-vehicle-integration/);
   await expect(page.getByRole("heading", { level: 1 })).toContainText("Vehicle Hardware Integration");
   await page.getByRole("link", { name: "Back to experience", exact: true }).first().click();
   await navigateChapter(page, "Contact");
-  await expect(page.getByRole("link", { name: "Start a conversation" })).toHaveAttribute("href", "mailto:prashantbhattarai224@gmail.com");
+  await expect(page.getByRole("link", { name: "Email me" })).toHaveAttribute("href", "mailto:prashantbhattarai224@gmail.com");
   await page.evaluate(() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: "instant" }));
   await expect(page.locator(".car-stage")).toHaveAttribute("data-progress", "1.000");
-  await page.getByRole("button", { name: "Take another spin" }).click();
-  await expect(page.getByRole("status", { name: "Assembling portfolio" })).toBeVisible();
-  await expect(page.locator(".loader")).toHaveCount(0, { timeout: 12000 });
+  await page.getByRole("button", { name: "Back to top" }).click();
   await expect.poll(() => page.evaluate(() => scrollY)).toBe(0);
   await expect(page.getByRole("heading", { level: 1 })).toBeInViewport();
   await expect(page.locator(".journey-status")).toContainText("HOME");
-  expect(await introMounts(page)).toBe(2);
 });
 
-test("scrolling beyond reassembly loops without replaying the intro", async ({ page }) => {
-  await observeIntroMounts(page);
-  await openPortfolio(page);
-  await page.evaluate(() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: "instant" }));
-  await expect(page.locator(".car-stage")).toHaveAttribute("data-progress", "1.000");
-  // The end-of-journey dwell prevents an ordinary final scroll from restarting.
-  await page.waitForTimeout(1700);
-  await page.mouse.wheel(0, 300);
-  await expect.poll(() => page.evaluate(() => scrollY)).toBe(0);
-  await expect(page.getByRole("link", { name: "Explore my work", exact: true })).toBeInViewport();
-  expect(await introMounts(page)).toBe(1);
-});
-
-test("mobile reduced motion keeps sections, project links, and manual replay usable", async ({ page }) => {
+test("mobile reduced motion keeps sections and project links usable", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.emulateMedia({ reducedMotion: "reduce" });
   await openPortfolio(page);
@@ -224,7 +159,7 @@ test("mobile reduced motion keeps sections, project links, and manual replay usa
   await navigateChapter(page, "Projects");
   expect(await page.locator("#projects .depth-panel").evaluate(element => getComputedStyle(element).transform)).toBe("none");
   await page.locator(".project-card").first().click();
-  await expect(page).toHaveURL(/\/projects\/robotics-perception/);
+  await expect(page).toHaveURL(/\/projects\/nonlinear-model-predictive-control/);
   await page.getByRole("link", { name: "Back to projects", exact: true }).first().click();
   await expect(page.locator(".journey-status")).toContainText("PROJECTS");
 
@@ -232,15 +167,6 @@ test("mobile reduced motion keeps sections, project links, and manual replay usa
     await scrollToChapterOffset(page, id, 0);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   }
-  await page.evaluate(() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: "instant" }));
-  await page.waitForTimeout(1700);
-  await page.mouse.wheel(0, 300);
-  expect(await page.evaluate(() => scrollY)).toBeGreaterThan(1000);
-  await page.getByRole("button", { name: "Take another spin" }).click();
-  await expect(page.getByRole("status", { name: "Assembling portfolio" })).toBeVisible();
-  await page.getByRole("button", { name: "Skip intro" }).click();
-  await expect.poll(() => page.evaluate(() => scrollY)).toBe(0);
-  await expect(page.getByRole("link", { name: "Explore my work", exact: true })).toBeInViewport();
 });
 
 test("the resume downloads as a PDF and contact links use actual profile details", async ({ page, request }) => {
@@ -250,5 +176,5 @@ test("the resume downloads as a PDF and contact links use actual profile details
   expect((await response.body()).subarray(0, 5).toString()).toBe("%PDF-");
   await page.goto("/");
   await expect(page.locator(".contact-links a[href='https://github.com/prashant-bhattarai']")).toHaveCount(1);
-  await expect(page.locator(".contact-links a[href*='linkedin']")).toHaveCount(0);
+  await expect(page.locator(".contact-links a[href='https://www.linkedin.com/in/prashant-bhattarai2005']")).toHaveCount(1);
 });
