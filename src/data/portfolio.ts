@@ -34,7 +34,6 @@ export interface DesignRetrospective {
   title: string;
   intro?: string;
   points: string[];
-  summary: string;
 }
 
 export interface PortfolioEntry {
@@ -131,7 +130,7 @@ export const experiences: Experience[] = [
     },
     // Add team or lab photos/videos to public/experience/ecocar/ and list them here:
     gallery: [
-      // { type: "image", src: "/experience/ecocar/team-1.jpg", caption: "Vehicle Hardware Integration subteam" },
+      { type: "image", src: "/experience/ecocar/Ecocar.jpeg", caption: "Vehicle Hardware Integration subteam" },
       // { type: "image", src: "/experience/ecocar/sensor-cart.jpg", caption: "Sensor cart fabrication & testing" },
     ],
     attachments: [],
@@ -165,7 +164,7 @@ export const experiences: Experience[] = [
         skills: ["Camera-LiDAR Fusion", "ROS2", "ML Detection", "ArUco", "Off-Road Autonomy"],
         // Drop RViz/rosbag screen recordings (.mp4) or test photos in public/experience/cavs/leader-follower/
         media: [
-          // { type: "video", src: "/experience/cavs/leader-follower/rosbag-replay.mp4", caption: "RViz2 rosbag replay — Camera-LiDAR leader tracking" },
+          { type: "video", src: "/experience/cavs/leader-follower/rosbag.mp4", caption: "RViz2 rosbag replay — Camera-LiDAR tracking" },
           // { type: "image", src: "/experience/cavs/leader-follower/field-test.jpg", caption: "Off-road convoy hardware test" },
         ],
         documents: [
@@ -185,7 +184,10 @@ export const experiences: Experience[] = [
         skills: ["SolidWorks", "DFM", "3D Printing", "NVIDIA Jetson", "Hardware Integration"],
         // Lead with assembled RC car photo + 1–2 hero STL mounts in public/experience/cavs/rc-integration/
         media: [
-          // { type: "image", src: "/experience/cavs/rc-integration/assembled-rc.jpg", caption: "Assembled 1/8-scale autonomous RC platform with Jetson, LiDAR, camera & IMU" },
+           { type: "image", src: "/experience/cavs/rc-integration/rc_1.JPG", caption: "Assembled autonomous RC platform with Jetson, LiDAR, camera & IMU" },
+           { type: "image", src: "/experience/cavs/rc-integration/rc_2.JPG", caption: "Assembled autonomous RC platform with Jetson, LiDAR, camera & IMU" },
+           { type: "image", src: "/experience/cavs/rc-integration/rc_3.JPG", caption: "Assembled autonomous RC platform with Jetson, LiDAR, camera & IMU" },
+           { type: "image", src: "/experience/cavs/rc-integration/rc_4.JPG", caption: "Assembled autonomous RC platform with Jetson, LiDAR, camera & IMU" },
           // { type: "stl", src: "/experience/cavs/rc-integration/lidar-mount.stl", caption: "Custom SolidWorks LiDAR & camera mount (interactive 3D STL)" },
         ],
       },
@@ -202,11 +204,12 @@ export const experiences: Experience[] = [
         skills: ["ROS2", "Nav2", "DLIO SLAM", "MAVS", "NVIDIA Jetson"],
         // Drop symposium poster PNG/PDF or simulation clip in public/experience/cavs/uav-map-recovery/
         media: [
-          // { type: "image", src: "/experience/cavs/uav-map-recovery/poster.png", caption: "UAV-assisted map recovery research poster" },
-          // { type: "video", src: "/experience/cavs/uav-map-recovery/mavs-trial.mp4", caption: "MAVS simulation & DLIO SLAM recovery clip" },
+          { type: "image", src: "/experience/cavs/uav-map-recovery/poster.png", caption: "UAV-assisted map recovery research poster" },
+          { type: "image", src: "/experience/cavs/uav-map-recovery/presentation.png", caption: "UAV-assisted map recovery research presentation" },
+          { type: "video", src: "/experience/cavs/uav-map-recovery/uav-map.mp4", caption: "MAVS simulation & DLIO SLAM recovery clip" },
         ],
         documents: [
-          // { label: "UAV Map Recovery Poster (PDF)", url: "/experience/cavs/uav-map-recovery/poster.pdf", type: "pdf" },
+          { label: "UAV Map Recovery Poster (PDF)", url: "/experience/cavs/uav-map-recovery/poster.pdf", type: "pdf" },
         ],
       },
       {
@@ -221,7 +224,11 @@ export const experiences: Experience[] = [
         ],
         skills: ["CBS Path Planning", "MAVS", "NATURE Stack", "Multi-Agent Systems"],
         media: [
+          { type: "image", src: "/experience/cavs/multi-agent/poster.png", caption: "CBS vs. decentralized multi-agent simulation research poster" },
           // { type: "video", src: "/experience/cavs/multi-agent/cbs-demo.mp4", caption: "CBS vs. decentralized multi-agent simulation" },
+        ],
+        documents: [
+          { label: "CBS vs. decentralized multi-agent simulation Poster (PDF)", url: "/experience/cavs/multi-agent/poster.pdf", type: "pdf" },
         ],
       },
     ],
@@ -274,8 +281,6 @@ export const experiences: Experience[] = [
         "The camera and cables feel added on rather than designed in. The side camera has its own external holder, and loose cables are exposed to snagging and strain at the connectors, with small hooks doing limited management. I’d move the camera inside the main enclosure, route the wiring through internal channels, and keep the battery, ports and camera accessible for service.",
         "The design wasn’t optimized for assembly. It relies on threaded fasteners, and the protruding bolts and nuts at the base of the grip could rub or catch the user’s hand. I’d combine parts, use snap fits and locating features for covers and the camera mount, and keep screws with recessed heads or heat-set inserts for load-bearing joints.",
       ],
-      summary:
-        "Key takeaway: I designed around fitting the components together. Today I’d start with how the user holds, operates and assembles the device, then package the electronics around that.",
     },
     skills: [
       "SolidWorks",
@@ -399,8 +404,8 @@ export const leadership: PortfolioEntry[] = [
        { type: "image", src: "/experience/ams/workshop-1.png", caption: "Additive manufacturing & CAD workshop" },
     ],
     attachments: [
-      { label: "AMS Additive manufacturing workshop 1", url: "/experience/ams/technical-report.pdf", type: "pdf" },
-      { label: "AMS Additive manufacturing workshop 2", url: "/experience/ams/technical-report2.pdf", type: "pdf" },
+       { label: "Additive Manufacturing Workshop 1", url: "/experience/ams/technical-report.pdf", type: "pdf" },
+       { label: "Additive Manufacturing Workshop 2", url: "/experience/ams/technical-report2.pdf", type: "pdf" },
     ],
   },
   {
