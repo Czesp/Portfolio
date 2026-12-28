@@ -747,3 +747,60 @@
   .nextLink > svg { transition: none; }
   .galleryImageButton img { transition: none; }
 }
+.repos {
+  margin-top: 34px;
+}
+.repos h2 {
+  font-family: var(--mono, monospace);
+  font-size: 13px;
+  color: #9ba898;
+  font-weight: 400;
+  margin: 0 0 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+}
+.repos ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.repoLink {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 14px;
+  border: 1px solid #d9ff6a55;
+  background: #d9ff6a0d;
+  color: var(--detail-lime) !important;
+  font-size: 14px;
+  line-height: 1.4;
+  transition: background 0.2s, border-color 0.2s;
+}
+.repoLink:hover {
+  background: #d9ff6a1c;
+  border-color: var(--detail-lime);
+}
+.repoLink > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+.repoLink svg {
+  flex-shrink: 0;
+}
+.retrospectiveTakeaway {
+  margin: 20px 0 0;
+  padding-top: 18px;
+  border-top: 1px solid #ffffff1c;
+  font-size: 16.5px;
+  line-height: 1.75;
+  color: #edf2e8;
+}
+.retrospectiveTakeaway strong {
+  color: var(--detail-lime);
+  font-weight: 600;
+}

@@ -34,6 +34,12 @@ export interface DesignRetrospective {
   title: string;
   intro?: string;
   points: string[];
+  takeaway?: string;
+}
+
+export interface RepoLink {
+  label: string;
+  url: string;
 }
 
 export interface PortfolioEntry {
@@ -50,6 +56,7 @@ export interface PortfolioEntry {
   retrospective?: DesignRetrospective;
   gallery?: GalleryItem[];
   attachments: PortfolioAttachment[];
+  repos?: RepoLink[];
 }
 
 export interface Certification {
@@ -281,6 +288,8 @@ export const experiences: Experience[] = [
         "The camera and cables feel added on rather than designed in. The side camera has its own external holder, and loose cables are exposed to snagging and strain at the connectors, with small hooks doing limited management. I’d move the camera inside the main enclosure, route the wiring through internal channels, and keep the battery, ports and camera accessible for service.",
         "The design wasn’t optimized for assembly. It relies on threaded fasteners, and the protruding bolts and nuts at the base of the grip could rub or catch the user’s hand. I’d combine parts, use snap fits and locating features for covers and the camera mount, and keep screws with recessed heads or heat-set inserts for load-bearing joints.",
       ],
+      takeaway:
+        "I designed around fitting the components together. Today I’d start with how the user holds, operates, and assembles the device, then package the electronics around that.",
     },
     skills: [
       "SolidWorks",
@@ -346,6 +355,18 @@ export const projects: Project[] = [
       "Formulated a discrete-time non-linear MPC controller in CasADi solving constrained real-time optimization while enforcing state and input limits for hardware deployment.",
     ],
     skills: ["Python", "NumPy", "CasADi", "RK4", "Non-Linear Control"],
+    repos: [
+      { label: "MPC Repository (GitHub)", url: "https://github.com/prashant-bhattarai/MPC" },
+    ],
+    heroImage: {
+      src: "/projects/mpc/MPC.png",
+      alt: "Non-linear MPC inverted pendulum simulation and constraint trajectories",
+      caption: "CasADi Non-Linear MPC · RK4 Simulation",
+    },
+    gallery: [
+      // { type: "video", src: "/projects/mpc/swing-up.mp4", caption: "Inverted pendulum swing-up & stabilization (RK4 + CasADi)" },
+      // { type: "image", src: "/projects/mpc/trajectories.png", caption: "State & control input trajectories with active constraints" },
+    ],
     attachments: [],
   },
   {
@@ -361,6 +382,15 @@ export const projects: Project[] = [
       "Diagnosed a sim-to-real gap and iterated on the dataset while developing a ROS2 inference node.",
     ],
     skills: ["Isaac Sim", "YOLO11", "Python", "ROS2", "Synthetic Data"],
+    repos: [
+      { label: "Isaac Sim Synthetic Data (GitHub)", url: "https://github.com/prashant-bhattarai/Isaac_Sim_Synthetic_Data" },
+    ],
+    heroImage: {
+      src: "/projects/synthetic-data/IsaacSim.jpg",
+      alt: "NVIDIA Isaac Sim Replicator synthetic dataset scene",
+      caption: "NVIDIA Isaac Sim · Replicator Scene",
+    },
+    gallery: [],
     attachments: [],
   },
   {
@@ -376,6 +406,20 @@ export const projects: Project[] = [
       "Built a vision-based safety interlock using MOG2 background subtraction and centroid tracking, cutting processed pixel area by over 60%.",
     ],
     skills: ["C++", "OpenCV", "ArUco", "Kalman Filtering", "Pose Estimation"],
+    repos: [
+      { label: "Fiducial Docking System (GitHub)", url: "https://github.com/prashant-bhattarai/Fiducial_Docking_System" },
+      { label: "Intrusion Detection Safety Interlock (GitHub)", url: "https://github.com/prashant-bhattarai/Intrusion-Detection" },
+    ],
+    heroImage: {
+      src: "/projects/robotics-perception/Perception.png",
+      alt: "C++ OpenCV 6-DoF ArUco docking pose estimation and safety interlock",
+      caption: "C++ OpenCV · 6-DoF Pose & Safety Interlock",
+    },
+    gallery: [
+      // { type: "video", src: "/projects/robotics-perception/aruco-docking.mp4", caption: "6-DoF ArUco pose tracking under partial occlusion" },
+      // { type: "image", src: "/projects/robotics-perception/kalman-plot.png", caption: "Raw solvePnP vs. 6-state Kalman-filtered pose" },
+      // { type: "video", src: "/projects/robotics-perception/intrusion-interlock.mp4", caption: "MOG2 safety interlock with ROI & centroid tracking" },
+    ],
     attachments: [],
   },
 ];
