@@ -27,6 +27,22 @@ function SectionHeading({ index, label, children }: { index: string; label: stri
   return <div className="section-heading"><div className="eyebrow"><span className="section-number">{index}</span>{label}</div><h2>{children}</h2></div>;
 }
 
+function ProjectCardMedia({ project }: { project: (typeof projects)[number] }) {
+  const [imgFailed, setImgFailed] = useState(false);
+  if (project.heroImage && !imgFailed) {
+    return (
+      /* eslint-disable-next-line @next/next/no-img-element */
+      <img
+        src={encodeURI(project.heroImage.src)}
+        alt={project.heroImage.alt}
+        className="project-card-photo"
+        onError={() => setImgFailed(true)}
+      />
+    );
+  }
+  return <ProjectVisual slug={project.slug} />;
+}
+
 export default function Portfolio() {
   const [mounted, setMounted] = useState(false);
   const [progress, setProgress] = useState(0);
@@ -233,7 +249,7 @@ export default function Portfolio() {
 
       <DepthSection id="about" className="about-section content-section section-shell">
         <SectionHeading index="01" label="ABOUT">About<br />me<span>.</span></SectionHeading>
-        <div className="about-layout"><figure className="profile-portrait">{profile.headshot ? <Image src={profile.headshot} alt="Prashant Bhattarai" width={560} height={700} unoptimized /> : <div className="portrait-placeholder" role="img" aria-label="Space for Prashant’s profile photo"><span>pb.</span><small>Portrait coming soon</small></div>}<figcaption>Prashant Bhattarai<span>MECHANICAL ENGINEERING</span></figcaption></figure><div className="about-writing"><div className="section-copy"><p className="large-copy">Mechanical design meets<br /><em>autonomous systems.</em></p><p>I’m a Mechanical Engineering student at Mississippi State University working across EV hardware integration, off-road autonomy, and robotics perception.</p><p>Right now, I co-lead Vehicle Hardware Integration for MSU EcoCAR and conduct UAV-assisted autonomy and leader-follower research at CAVS.</p></div><div className="education-copy"><h3>Mississippi State University</h3><p>{profile.education.degree} · {profile.education.honors}</p><div><span>CLASS OF 2028</span><span>4.00 GPA</span></div></div></div></div>
+        <div className="about-layout"><figure className="profile-portrait">{profile.headshot ? <Image src={profile.headshot} alt="Prashant Bhattarai" width={560} height={700} unoptimized /> : <div className="portrait-placeholder" role="img" aria-label="Space for Prashant’s profile photo"><span>pb.</span><small>Portrait coming soon</small></div>}<figcaption>Prashant Bhattarai<span>MECHANICAL ENGINEERING</span></figcaption></figure><div className="about-writing"><div className="section-copy"><p className="large-copy">Mechanical design meets<br /><em>autonomous systems.</em></p><p>I’m a Mechanical Engineering student at Mississippi State University working across EV hardware integration, off-road autonomy, and robotics perception.</p><p>Right now, I serve as Undergraduate Lead for Vehicle Hardware Integration on MSU EcoCAR and conduct UAV-assisted autonomy and leader-follower research at CAVS.</p></div><div className="education-copy"><h3>Mississippi State University</h3><p>{profile.education.degree} · {profile.education.honors}</p><div><span>CLASS OF 2028</span><span>4.00 GPA</span></div></div></div></div>
         <div className="coursework"><span className="eyebrow">RELEVANT COURSEWORK</span><div className="coursework-tags">{profile.education.coursework.map(course => <span key={course}>{course}</span>)}</div></div>
       </DepthSection>
 
@@ -245,7 +261,7 @@ export default function Portfolio() {
 
       <DepthSection id="projects" className="projects-section content-section section-shell">
         <div className="projects-heading"><SectionHeading index="03" label="SELECTED WORK">Featured<br />projects<span>.</span></SectionHeading><p>Control, simulation, and perception.<br />Built from first principles for hardware deployment.</p></div>
-        <div className="project-grid">{projects.map((project, index) => <Link className="project-card" href={`/projects/${project.slug}`} key={project.slug}><div className="project-image"><div className="project-image-top"><span>PROJECT / 0{index + 1}</span><span className="project-plus">+</span></div><ProjectVisual slug={project.slug} /><span className="view-project">View project <ArrowUpRight size={17} /></span><span className="project-image-caption">{getProjectCaption(project.slug)}</span></div><div className="project-card-label"><span>{project.category}</span><ArrowUpRight size={19} /></div><h3>{project.title}</h3><p>{project.summary}</p><div className="project-tags">{project.skills.slice(0, 3).map(skill => <span key={skill}>{skill}</span>)}</div></Link>)}</div>
+        <div className="project-grid">{projects.map((project, index) => <Link className="project-card" href={`/projects/${project.slug}`} key={project.slug}><div className="project-image"><div className="project-image-top"><span>PROJECT / 0{index + 1}</span><span className="project-plus">+</span></div><ProjectCardMedia project={project} /><span className="view-project">View project <ArrowUpRight size={17} /></span><span className="project-image-caption">{getProjectCaption(project.slug)}</span></div><div className="project-card-label"><span>{project.category}</span><ArrowUpRight size={19} /></div><h3>{project.title}</h3><p>{project.summary}</p><div className="project-tags">{project.skills.slice(0, 3).map(skill => <span key={skill}>{skill}</span>)}</div></Link>)}</div>
         <a className="text-link projects-github" href={profile.github} target="_blank" rel="noreferrer"><Github size={16} /> More code on GitHub <ArrowUpRight size={16} /></a>
       </DepthSection>
 

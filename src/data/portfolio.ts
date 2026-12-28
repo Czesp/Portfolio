@@ -261,7 +261,7 @@ export const experiences: Experience[] = [
     ],
     skills: ["Lattice Design", "FDM", "Resin Printing", "Metal Additive Manufacturing"],
     heroImage: {
-      src: "/experience/additive-mfg/lattice.png",
+      src: "/experience/additive-mfg/Lattice.png",
       alt: "Representative ceramic lattice structure for additive manufacturing research",
       caption: "Representative ceramic lattice structure",
     },
@@ -306,8 +306,8 @@ export const experiences: Experience[] = [
     // Drop actual prototype photos and STL models into public/experience/usda-reeu/
     gallery: [
        { type: "image", src: "/experience/usda-reeu/prototype.jpg", caption: "Assembled field hardware prototype" },
-       { type: "image", src: "/experience/usda-reeu/prototype2.jpg", caption: "Assembled degital field hardware prototype" },
-       { type: "stl", src: "/experience/usda-reeu/assembly.stl", caption: "SolidWorks enclosure & frame assembly (3D STL)" },
+       { type: "image", src: "/experience/usda-reeu/prototype2.JPG", caption: "Assembled digital field hardware prototype" },
+       { type: "stl", src: "/experience/usda-reeu/assembly.STL", caption: "SolidWorks enclosure & frame assembly (3D STL)" },
     ],
     // Drop your technical report PDF into public/experience/usda-reeu/ and uncomment:
     attachments: [

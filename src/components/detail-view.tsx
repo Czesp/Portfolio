@@ -7,6 +7,7 @@ import {
   ArrowLeft,
   ArrowUpRight,
   Box,
+  Code2,
   Download,
   FileText,
   Image as ImageIcon,
@@ -179,6 +180,21 @@ export default function DetailView({ entry, kind }: { entry: PortfolioEntry; kin
             <div><dt>Discipline</dt><dd>{entry.category}</dd></div>
           </dl>
           {entry.skills.length > 0 && <div className={styles.skills}><h2>Tools &amp; skills</h2><ul>{entry.skills.map((skill) => <li key={skill}>{skill}</li>)}</ul></div>}
+          {entry.repos && entry.repos.length > 0 && (
+            <div className={styles.repos}>
+              <h2>Source code</h2>
+              <ul>
+                {entry.repos.map((repo) => (
+                  <li key={repo.url}>
+                    <a href={repo.url} target="_blank" rel="noreferrer" className={styles.repoLink}>
+                      <span><Code2 size={15} aria-hidden="true" />{repo.label}</span>
+                      <ArrowUpRight size={16} aria-hidden="true" />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
           <Link className={styles.contactLink} href="/#contact">Get in touch<ArrowUpRight size={17} aria-hidden="true" /></Link>
         </aside>
 
@@ -266,6 +282,11 @@ export default function DetailView({ entry, kind }: { entry: PortfolioEntry; kin
                     <li key={`retro-${idx}`}>{point}</li>
                   ))}
                 </ul>
+                {entry.retrospective.takeaway && (
+                  <p className={styles.retrospectiveTakeaway}>
+                    <strong>Key takeaway:</strong> {entry.retrospective.takeaway}
+                  </p>
+                )}
               </div>
             </section>
           )}

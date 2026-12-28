@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const runtime = "edge";
+export const dynamic = "force-static";
 export const alt = "Prashant Bhattarai — Mechanical Engineering & Autonomous Systems";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
@@ -37,8 +37,8 @@ export default function OpenGraphImage() {
         </div>
 
         <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
-          <div style={{ fontSize: 72, fontWeight: 600, lineHeight: 1.05, letterSpacing: -2 }}>
-            Designing autonomous{" "}
+          <div style={{ display: "flex", flexWrap: "wrap", gap: 18, fontSize: 72, fontWeight: 600, lineHeight: 1.05, letterSpacing: -2 }}>
+            <span>Designing autonomous</span>
             <span style={{ color: "#d9ff6a", fontStyle: "italic" }}>systems.</span>
           </div>
           <div style={{ fontSize: 26, color: "#b6c0ae", lineHeight: 1.45, maxWidth: 960 }}>
